@@ -26,11 +26,18 @@ jobs:
       - name: Build
         run: dotnet build --no-restore
 
+      - name: Install Playwright browser
+        run: pwsh bin/Debug/net10.0/playwright.ps1 install --with-deps chromium
+
       - name: Run API tests
-        run: dotnet test --no-build --filter "TestCategory=ResuableAPITests" --logger "trx"
+        run: dotnet test --no-build --filter "TestCategory=ResuableAPITests" --logger "trx;LogFileName=api-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
+
+      - name: Run UI tests
+        if: ${{ !cancelled() }}
+        run: dotnet test --no-build --filter "TestCategory=UITests" --logger "trx;LogFileName=ui-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
 
       - name: Upload test results
-        if: always()
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
         with:
           name: test-results
