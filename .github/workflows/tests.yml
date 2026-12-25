@@ -34,6 +34,8 @@ jobs:
 
       - name: Run UI tests
         if: ${{ !cancelled() }}
+        env:
+          Ui__BaseUrl: ${{vars.UI_BASE_URL}}  
         run: dotnet test --no-build --filter "TestCategory=UITests" --logger "trx;LogFileName=ui-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
 
       - name: Upload test results
