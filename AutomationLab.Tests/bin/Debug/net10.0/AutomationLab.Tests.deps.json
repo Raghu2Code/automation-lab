@@ -8,6 +8,7 @@
     ".NETCoreApp,Version=v10.0": {
       "AutomationLab.Tests/1.0.0": {
         "dependencies": {
+          "GitHubActionsTestLogger": "3.0.6",
           "Microsoft.Extensions.Configuration.EnvironmentVariables": "11.0.1",
           "Microsoft.Extensions.Configuration.Json": "11.0.1",
           "Microsoft.NET.Test.Sdk": "17.14.0",
@@ -17,6 +18,14 @@
         },
         "runtime": {
           "AutomationLab.Tests.dll": {}
+        }
+      },
+      "GitHubActionsTestLogger/3.0.6": {
+        "runtime": {
+          "lib/net10.0/GitHubActionsTestLogger.dll": {
+            "assemblyVersion": "3.0.6.0",
+            "fileVersion": "3.0.6.0"
+          }
         }
       },
       "Microsoft.ApplicationInsights/2.22.0": {
@@ -725,6 +734,13 @@
       "type": "project",
       "serviceable": false,
       "sha512": ""
+    },
+    "GitHubActionsTestLogger/3.0.6": {
+      "type": "package",
+      "serviceable": true,
+      "sha512": "sha512-i2KTmOlQpEtI/4HaSGCtlYoXFt7JaYap5yUVvgR7/Ipb3NbEf0Q0WWdN9Vm+jIVaYYwOY8gY0Vom2AvgPDgXdg==",
+      "path": "githubactionstestlogger/3.0.6",
+      "hashPath": "githubactionstestlogger.3.0.6.nupkg.sha512"
     },
     "Microsoft.ApplicationInsights/2.22.0": {
       "type": "package",

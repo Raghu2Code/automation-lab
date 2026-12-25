@@ -8,6 +8,22 @@
           "build/netstandard2.0/coverlet.collector.targets": {}
         }
       },
+      "GitHubActionsTestLogger/3.0.6": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/GitHubActionsTestLogger.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/GitHubActionsTestLogger.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/GitHubActionsTestLogger.props": {}
+        }
+      },
       "Microsoft.ApplicationInsights/2.22.0": {
         "type": "package",
         "compile": {
@@ -1001,6 +1017,32 @@
         "coverlet-icon.png",
         "coverlet.collector.6.0.4.nupkg.sha512",
         "coverlet.collector.nuspec"
+      ]
+    },
+    "GitHubActionsTestLogger/3.0.6": {
+      "sha512": "i2KTmOlQpEtI/4HaSGCtlYoXFt7JaYap5yUVvgR7/Ipb3NbEf0Q0WWdN9Vm+jIVaYYwOY8gY0Vom2AvgPDgXdg==",
+      "type": "package",
+      "path": "githubactionstestlogger/3.0.6",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "build/GitHubActionsTestLogger.props",
+        "buildTransitive/GitHubActionsTestLogger.props",
+        "favicon.png",
+        "githubactionstestlogger.3.0.6.nupkg.sha512",
+        "githubactionstestlogger.nuspec",
+        "lib/net10.0/GitHubActionsTestLogger.dll",
+        "lib/net10.0/GitHubActionsTestLogger.xml",
+        "lib/net11.0/GitHubActionsTestLogger.dll",
+        "lib/net11.0/GitHubActionsTestLogger.xml",
+        "lib/net6.0/GitHubActionsTestLogger.dll",
+        "lib/net6.0/GitHubActionsTestLogger.xml",
+        "lib/net7.0/GitHubActionsTestLogger.dll",
+        "lib/net7.0/GitHubActionsTestLogger.xml",
+        "lib/net8.0/GitHubActionsTestLogger.dll",
+        "lib/net8.0/GitHubActionsTestLogger.xml",
+        "lib/netstandard2.0/GitHubActionsTestLogger.dll",
+        "lib/netstandard2.0/GitHubActionsTestLogger.xml"
       ]
     },
     "Microsoft.ApplicationInsights/2.22.0": {
@@ -2488,6 +2530,7 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "GitHubActionsTestLogger >= 3.0.6",
       "Microsoft.Extensions.Configuration.EnvironmentVariables >= 11.0.1",
       "Microsoft.Extensions.Configuration.Json >= 11.0.1",
       "Microsoft.NET.Test.Sdk >= 17.14.0",
@@ -2545,6 +2588,10 @@
         "framework": "net10.0",
         "targetAlias": "net10.0",
         "dependencies": {
+          "GitHubActionsTestLogger": {
+            "target": "Package",
+            "version": "[3.0.6, )"
+          },
           "Microsoft.Extensions.Configuration.EnvironmentVariables": {
             "target": "Package",
             "version": "[11.0.1, )"
