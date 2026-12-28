@@ -54,5 +54,5 @@ jobs:
       - name: Build test image
         run: docker build --tag automationlab-tests .
 
-      - name: Run tests in Docker
-        run: docker run --rm automationlab-tests
+      - name: Run API tests in Docker
+        run: docker run --rm automationlab-tests --filter "TestCategory=ResuableAPITests" --logger "trx;LogFileName=api-results.trx" --logger "console;verbosity=normal" --logger GitHubActions

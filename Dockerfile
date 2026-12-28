@@ -9,6 +9,6 @@ COPY AutomationLab.Tests/ AutomationLab.Tests/
 WORKDIR /src/AutomationLab.Tests
 
 RUN dotnet build --no-restore --configuration Release \
-    && mkdir -p Screenshots Traces
+    && mkdir -p bin/Release/net10.0/Screenshots bin/Release/net10.0/Traces
 
 ENTRYPOINT ["dotnet", "test", "--no-build", "--configuration", "Release"]
