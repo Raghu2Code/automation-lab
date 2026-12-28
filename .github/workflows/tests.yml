@@ -44,3 +44,15 @@ jobs:
         with:
           name: test-results
           path: AutomationLab.Tests/TestResults/*.trx
+
+  test-in-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Build test image
+        run: docker build --tag automationlab-tests .
+
+      - name: Run tests in Docker
+        run: docker run --rm automationlab-tests
