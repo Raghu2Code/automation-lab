@@ -33,7 +33,7 @@ jobs:
         run: dotnet test --no-build --filter "TestCategory=ResuableAPITests" --logger "trx;LogFileName=api-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
 
       - name: Run Auth API tests
-        run: dotnet test --no-build --filter "TestCategory=AuthAPITests" --logger "trx;LogFileName=api-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
+        run: dotnet test --no-build --filter "TestCategory=AuthAPITests" --logger "trx;LogFileName=auth-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
 
       - name: Run UI tests
         if: ${{ !cancelled() }}
