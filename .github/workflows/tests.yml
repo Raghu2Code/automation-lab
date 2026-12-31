@@ -32,10 +32,13 @@ jobs:
       - name: Run API tests
         run: dotnet test --no-build --filter "TestCategory=ResuableAPITests" --logger "trx;LogFileName=api-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
 
+      - name: Run Auth API tests
+        run: dotnet test --no-build --filter "TestCategory=AuthAPITests" --logger "trx;LogFileName=api-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
+
       - name: Run UI tests
         if: ${{ !cancelled() }}
         env:
-          Ui__BaseUrl: ${{vars.UI_BASE_URL}}  
+          Ui__BaseUrl: ${{vars.UI_BASE_URL}}
         run: dotnet test --no-build --filter "TestCategory=UITests" --logger "trx;LogFileName=ui-results.trx" --logger "console;verbosity=normal" --logger GitHubActions
 
       - name: Upload test results
