@@ -22,32 +22,7 @@ public class PostsApiClient : IDisposable
     public async Task<ApiResponse<Post>> GetPostAsync(int id)
     {
         var response = await _httpClient.GetAsync($"posts/{id}");
-        var RawBody = await response.Content.ReadAsStringAsync();
-        Post responseObject;
-
-        try
-        {
-            responseObject = JsonSerializer.Deserialize<Post>(RawBody, JsonDefaults.Options)
-                ?? throw new JsonException("Response body deserialized to null.");
-
-            var apiResponse = new ApiResponse<Post>
-            {
-                StatusCode = response.StatusCode,
-                Data = responseObject,
-                RawBody = RawBody
-            };
-
-            return apiResponse;
-        }
-        catch (Exception)
-        {
-            return new ApiResponse<Post>
-            {
-                StatusCode = response.StatusCode,
-                Data = default,
-                RawBody = RawBody
-            };
-        }
+        return await ApiResponseParser.ParseAsync<Post>(response);
 
     }
 
@@ -60,28 +35,7 @@ public class PostsApiClient : IDisposable
             "application/json");
 
         var response = await _httpClient.PostAsync("posts", content);
-
-        var RawBody = await response.Content.ReadAsStringAsync();
-        Post? responseObject = null;
-
-        try
-        {
-            responseObject = JsonSerializer.Deserialize<Post>(RawBody, JsonDefaults.Options)
-                ?? throw new JsonException("Response body deserialized to null.");
-
-        }
-        catch (JsonException)
-        {
-
-        }
-
-        return new ApiResponse<Post>
-        {
-            StatusCode = response.StatusCode,
-            Data = responseObject,
-            RawBody = RawBody
-        };
-
+        return await ApiResponseParser.ParseAsync<Post>(response);
     }
 
 }

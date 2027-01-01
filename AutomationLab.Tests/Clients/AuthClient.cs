@@ -1,7 +1,7 @@
 using System.Net.Http.Headers;
-using System.Text.Json;
 using AutomationLab.Tests.Models;
 using AutomationLab.Tests.Helpers;
+
 
 namespace AutomationLab.Tests.Clients;
 
@@ -30,24 +30,8 @@ public class AuthClient : IDisposable
     public async Task<ApiResponse<BearerResponse>> GetBearerAuthStatusAsync()
     {
         var response = await _httpClient.GetAsync("bearer");
-        var rawBody = await response.Content.ReadAsStringAsync();
-        BearerResponse? responseObject = null;
+        return await ApiResponseParser.ParseAsync<BearerResponse>(response);
 
-        try
-        {
-            responseObject = JsonSerializer.Deserialize<BearerResponse>(rawBody, JsonDefaults.Options)
-            ?? throw new JsonException("Response body deserialized to null.");
-        }
-        catch (JsonException)
-        {
-        }
-
-        return new ApiResponse<BearerResponse>
-        {
-            StatusCode = response.StatusCode,
-            Data = responseObject,
-            RawBody = rawBody
-        };
     }
 
 
