@@ -9,16 +9,15 @@ public class AuthClient : IDisposable
 {
 
     private readonly HttpClient _httpClient;
+    private readonly ITokenProvider? _tokenProvider;
 
-    public AuthClient(string baseAddress, string? token = null)
+    public AuthClient(string baseAddress, ITokenProvider? tokenProvider)
     {
         _httpClient = new HttpClient();
         _httpClient.BaseAddress = new Uri(baseAddress);
+        _tokenProvider = tokenProvider;
 
-        if (!string.IsNullOrWhiteSpace(token))
-            _httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
     }
-
 
     public void Dispose()
     {
@@ -29,7 +28,13 @@ public class AuthClient : IDisposable
 
     public async Task<ApiResponse<BearerResponse>> GetBearerAuthStatusAsync()
     {
-        var response = await _httpClient.GetAsync("bearer");
+        var token = _tokenProvider is null ? string.Empty : await _tokenProvider.GetTokenAsync();
+        using var request = new HttpRequestMessage(HttpMethod.Get, "bearer");
+
+        if (!string.IsNullOrWhiteSpace(token))
+            request.Headers.Authorization = new AuthenticationHeaderValue("Bearer", token);
+
+        var response = await _httpClient.SendAsync(request);
         return await ApiResponseParser.ParseAsync<BearerResponse>(response);
 
     }
