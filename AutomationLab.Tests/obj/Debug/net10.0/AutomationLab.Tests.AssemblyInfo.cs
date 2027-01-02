@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AutomationLab.Tests")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+b36dffd8583d36b82e4b23f7c72eb9b24a81bb68")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+409a2a6ac63187b71abe86bfc10999b4fb86ab5a")]
 [assembly: System.Reflection.AssemblyProductAttribute("AutomationLab.Tests")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AutomationLab.Tests")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

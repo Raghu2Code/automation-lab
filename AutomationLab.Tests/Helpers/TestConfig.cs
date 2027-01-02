@@ -13,7 +13,10 @@ public static class TestConfig
     public static string ApiBaseUrl => GetRequired("Api:BaseUrl");
     public static string UiBaseUrl => GetRequired("Ui:BaseUrl");
     public static string AuthToken => GetRequired("Auth:Token");
-    public static string AuthBaseUrl => GetRequired("Auth:baseUrl");
+    public static string AuthBaseUrl => GetRequired("Auth:BaseUrl");
+    public static string AuthMode => GetRequired("Auth:Mode");
+    public static string AuthUserName => GetRequired("Auth:UserName");
+    public static string AuthPassword => GetRequired("Auth:Password");
 
     private static string GetRequired(string key)
     {

@@ -6,11 +6,25 @@ using AutomationLab.Tests.Models;
 public class AuthApiTests
 {
     private AuthClient _httpAuthClient = null!;
+    private ITokenProvider _tokenProvider = null!;
 
     [SetUp]
     public void SetUpHttpClient()
     {
-        _httpAuthClient = new AuthClient(TestConfig.AuthBaseUrl, TestConfig.AuthToken);
+        if (TestConfig.AuthMode.Equals("fixed", StringComparison.OrdinalIgnoreCase))
+        {
+            _tokenProvider = new FixedTokenProvider(TestConfig.AuthToken);
+        }
+        else if (TestConfig.AuthMode.Equals("login", StringComparison.OrdinalIgnoreCase))
+        {
+            _tokenProvider = new LoginTokenProvider(TestConfig.AuthUserName, TestConfig.AuthPassword);
+        }
+        else
+        {
+            throw new InvalidOperationException($"Auth mode '{TestConfig.AuthMode}' is not implemented.");
+        }
+
+        _httpAuthClient = new AuthClient(TestConfig.AuthBaseUrl, _tokenProvider);
     }
 
     [TearDown]
@@ -39,9 +53,10 @@ public class AuthApiTests
     [Category("AuthAPITests")]
     public async Task NegativeGetBearerToken()
     {
+        using var noTokenClient = new AuthClient(TestConfig.AuthBaseUrl, new FixedTokenProvider(" "));
 
-        _httpAuthClient = new AuthClient(TestConfig.AuthBaseUrl);
-        ApiResponse<BearerResponse> response = await _httpAuthClient.GetBearerAuthStatusAsync();
+        ApiResponse<BearerResponse> response = await noTokenClient.GetBearerAuthStatusAsync();
+
         Assert.That(response.StatusCode, Is.EqualTo(System.Net.HttpStatusCode.Unauthorized));
         Assert.That(response.Data, Is.Null);
     }
